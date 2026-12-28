@@ -46,7 +46,10 @@ export function initSystems(){
       x.fillStyle = n.hub ? '#96D1AA' : 'rgba(255,255,255,.07)';
       x.strokeStyle = n.hub ? '#96D1AA' : 'rgba(255,255,255,.18)';
       const rx = n.x - tw / 2, ry = n.y - th / 2;
-      x.beginPath(); if (x.roundRect) x.roundRect(rx, ry, tw, th, 15); else x.rect(rx, ry, tw, th); x.fill(); x.stroke();
+      x.beginPath(); if (x.roundRect) x.roundRect(rx, ry, tw, th, 15); else x.rect(rx, ry, tw, th);
+      // The labels are see-through, so the line and the moving dot behind them are cut out first: nothing crosses a name.
+      x.globalCompositeOperation = 'destination-out'; const paint = x.fillStyle; x.fillStyle = '#000'; x.fill();
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = paint; x.fill(); x.stroke();
       x.fillStyle = n.hub ? '#12354E' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n.n, n.x, n.y + .5);
     });
   })(t0);

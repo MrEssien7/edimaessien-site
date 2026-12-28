@@ -2,8 +2,8 @@
    this also keeps it out of text selection, hides it when switched off and keeps it out of print and the résumé PDF. */
 canvas[data-falling-leaves]{pointer-events:none;user-select:none;-webkit-user-select:none}
 .fx-off canvas[data-falling-leaves]{display:none}
-/* White snow disappears on the Ecru paper, so it gets a faint ink edge; on the navy panels the edge is invisible. */
-.fx-winter canvas[data-falling-leaves]{filter:drop-shadow(0 0 1px rgba(18,53,78,.55))}
+/* The canvas fills its panel, so it takes the panel's rounded corners too. */
+canvas[data-falling-leaves]{border-radius:inherit}
 @media print{canvas[data-falling-leaves]{display:none!important}}
 
 .season-toggle{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}

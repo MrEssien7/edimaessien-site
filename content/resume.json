@@ -1,13 +1,12 @@
 {
   "$comment": "Single source for the /resume page and resume.pdf (the PDF is printed from the page at build time, so they always match). Use only confirmed facts. No phone number: the PDF is public.",
   "name": "Edima Essien",
-  "headline": "Business and Computer Science student · Open to a summer 2027 co-op",
+  "headline": "Business and Computer Science co-op student in Windsor, Ontario",
   "contact": [
     {"label": "essienedima74@gmail.com", "href": "mailto:essienedima74@gmail.com", "event": ["email", "Email"]},
     {"label": "linkedin.com/in/edima-essien-27a938329", "href": "https://www.linkedin.com/in/edima-essien-27a938329", "event": ["linkedin", "LinkedIn"]},
     {"label": "github.com/MrEssien7", "href": "https://github.com/MrEssien7", "event": ["github", "GitHub"]},
-    {"label": "edimaessien.dev", "href": "https://edimaessien.dev"},
-    {"label": "Windsor, Ontario"}
+    {"label": "edimaessien.dev", "href": "https://edimaessien.dev"}
   ],
   "sections": [
     {
@@ -27,15 +26,15 @@
           "role": "Student Ambassador",
           "org": "Ajo App Inc.",
           "dates": "Nov 2026 – Present",
-          "lines": ["Introducing Ajo's group savings app to University of Windsor students and supporting new savings circles through onboarding."]
+          "lines": ["Introducing Ajo's group savings app to UWindsor students and onboarding new savings circles."]
         },
         {
           "role": "Data & Reporting Analyst Support Student (Ignite)",
           "org": "Office of the AVP External, UWindsor",
           "dates": "Sep 2026 – Apr 2027",
           "lines": [
-            "Testing Raiser's Edge NXT's email and event tools against a mock alumni event, logging 110 functions to judge whether it can run the office's communications.",
-            "Preparing findings and a recommendation for departmental leaders."
+            "Tested 110 email and event functions in Raiser's Edge NXT against a mock alumni event, to judge whether it can run the office's communications.",
+            "Presented the findings and a recommendation to departmental leaders in November 2026."
           ]
         },
         {
@@ -43,8 +42,8 @@
           "org": "Office of the AVP External, UWindsor",
           "dates": "May – Aug 2026",
           "lines": [
-            "Assessed 7 systems and documented 114+ fields in a single data dictionary.",
-            "Identified a data quality issue whose fix saved $6,000+.",
+            "Assessed 7 systems and documented 114+ fields.",
+            "Wrote reports for both technical and non-technical readers.",
             "Delivered an integration readiness assessment to leadership."
           ]
         },
@@ -52,7 +51,7 @@
           "role": "Store Associate",
           "org": "Dollarama, Windsor",
           "dates": "Sep – Dec 2025",
-          "lines": ["Served a high volume of customers daily, handling checkout, questions and returns while keeping the floor stocked and organized."]
+          "lines": ["Handled checkout, questions and returns for a high volume of customers, and kept the floor stocked."]
         }
       ]
     },
@@ -64,10 +63,15 @@
           "org": "Net Impact Odette",
           "dates": "2026 – 2027",
           "lines": [
-            "Leading research on textile waste in Windsor-Essex.",
-            "Developing a children's book for the chapter on the circular economy and reducing waste.",
-            "Helped run Threads of Impact (Sep 2026), a booth at the Downtown Windsor Farmers Market where visitors upcycled previously loved clothing and learned how to cut textile waste. Proceeds went to the Circularity Council of Canada."
+            "Leading textile waste research in Windsor-Essex and a children's book on the circular economy.",
+            "Helped run Threads of Impact, a clothing upcycling booth at the Downtown Windsor Farmers Market (Sep 2026)."
           ]
+        },
+        {
+          "role": "Volunteer, Bridging Generations",
+          "org": "Active Care Response Team",
+          "dates": "Oct 2026",
+          "lines": ["Helped older adults with everyday technology at a digital-literacy event at Lifetimes on Riverside, Windsor."]
         },
         {
           "role": "Field Data Volunteer",
@@ -78,8 +82,26 @@
       ]
     },
     {
+      "title": "Recognition",
+      "entries": [
+        {
+          "role": "VentureU 2026, final pitch winner",
+          "org": "UWindsor Fusion",
+          "dates": "Oct 2026",
+          "lines": ["Won the final pitch and a $5,000 team prize with a plan to turn greenhouse tomato vines into packaging."]
+        }
+      ]
+    },
+    {
       "title": "Projects",
       "entries": [
+        {
+          "role": "Tend",
+          "org": "Web app · JavaScript + Supabase · built with Claude",
+          "href": "https://plants.edimaessien.dev",
+          "link": "plants.edimaessien.dev",
+          "lines": ["Shows which house plant to check, and when. Live since December 2026."]
+        },
         {
           "role": "Drip",
           "org": "Windows app · Rust + TypeScript · built with Claude Code",
@@ -93,19 +115,13 @@
           "href": "https://mressien7.github.io/windsor-essex-water-quality/",
           "link": "mressien7.github.io/windsor-essex-water-quality",
           "lines": ["Maps open water quality data from 20 community science sites in Windsor–Essex."]
-        },
-        {
-          "role": "CPU Scheduling Simulator",
-          "org": "Python · In progress",
-          "lines": ["Python simulator of 5 CPU scheduling algorithms, including Round Robin."]
         }
       ]
     }
   ],
   "skills": [
-    {"label": "Data", "items": "Python, Oracle SQL, Excel, Power Query"},
-    {"label": "Systems", "items": "Salesforce, Raiser's Edge NXT, draw.io"},
-    {"label": "Software", "items": "React, Vite, Git, GitHub Actions, Claude Code"},
-    {"label": "Tools", "items": "Qualtrics, Constant Contact, Word, PowerPoint"}
+    {"label": "Data", "items": "Python, Oracle SQL, Excel, Power Query, Word, PowerPoint"},
+    {"label": "Systems", "items": "Salesforce, Raiser's Edge NXT, Qualtrics, Constant Contact, draw.io"},
+    {"label": "Software", "items": "React, Vite, Git, GitHub Actions, Claude Code"}
   ]
 }

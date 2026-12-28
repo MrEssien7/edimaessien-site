@@ -13,7 +13,7 @@ import {initCursor} from './modules/cursor.js';
 import {initDrip} from './modules/cards/drip.js';
 import {initWater} from './modules/cards/water.js';
 import {initSystems} from './modules/cards/systems.js';
-import {initCpu} from './modules/cards/cpu.js';
+import {initTend} from './modules/cards/tend.js';
 import {initMarquee} from './modules/marquee.js';
 import {initGlobe} from './modules/globe.js';
 import {initSignature} from './modules/signature.js';
@@ -36,7 +36,7 @@ initDrip();
 initWater();
 // Below-the-fold 2D canvases start when they come near, so their GPU-backed contexts aren't created during load.
 whenNear(document.getElementById('sysCv'), initSystems);
-initCpu();
+initTend();
 initMarquee();
 whenNear(document.getElementById('globe'), initGlobe);
 initSignature();

@@ -28,7 +28,7 @@ export function initWater(){
       <text x="${mx}" y="${mTop - 22}" fill="rgba(255,255,255,.55)" font-family="Geist Mono, monospace" font-size="11" letter-spacing=".06em">20 COMMUNITY SCIENCE SITES · 2025</text>
       ${dots}
       <line x1="${cx0}" x2="${cx1}" y1="${Y(47)}" y2="${Y(47)}" stroke="#F9C1CE" stroke-dasharray="4 5"/>
-      <text x="${cx0}" y="${Y(47) - 6}" fill="#F9C1CE" font-family="Geist Mono, monospace" font-size="10">ONTARIO WARM-WATER MIN 47%</text>
+      <text x="${cx0}" y="${Y(47) + 13}" fill="#F9C1CE" font-family="Geist Mono, monospace" font-size="10">ONTARIO WARM-WATER MIN 47%</text>
       <path id="doPath" d="${d}" fill="none" stroke="#fff" stroke-width="2"/>
       ${DO.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${v < 47 ? 5 : 3.5}" fill="${v < 47 ? '#F9C1CE' : '#12354e'}" stroke="${v < 47 ? '#F9C1CE' : '#fff'}" stroke-width="1.5"/>`).join('')}
       ${LAB.map((l, i) => `<text x="${X(i)}" y="${cTop + cH + 18}" fill="rgba(255,255,255,.45)" font-family="Geist Mono, monospace" font-size="10" text-anchor="middle">${l}</text>`).join('')}

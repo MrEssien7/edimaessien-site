@@ -1,15 +1,24 @@
-// Seasonal falling particles (falling-leaves) over the home and 404 pages (not the résumé): leaves in fall, snow in winter, blossoms in spring.
-// The library is a separate chunk loaded after the page's load event, like GoatCounter, so it never touches first paint;
+// Seasonal falling particles on the home and 404 pages (not the résumé): leaves in fall, snow in winter, blossoms in spring.
+// They fall inside the coloured panels only (see PANELS), behind the words. They used to fall over the whole page, where
+// snow landed on the text and read as typos, and turned grey on the paper.
+// Leaves and blossoms come from the falling-leaves library, snow from snow.js. Either is a separate chunk loaded after the page's load event, like GoatCounter, so it never touches first paint;
 // the animation itself starts a few seconds later, once the page is idle (see the end of run()).
 // The footer toggle (#seasonToggle, home page only) remembers the choice for every page; it is hidden when the
 // season is disabled or the visitor asks for reduced motion. ?season=fall|winter|spring|summer previews a season.
 import '../styles/seasonal.css';
+import {reduce, visible} from './env.js';
+
+// The panels it falls in, and how deep. In the hero it passes in front of the porcelain E (z-index 1) and behind the
+// copy (2). In the others it sits under everything but the panel's own colour. The skills panel is all text and cards
+// on a phone, so there it stays out (main.css isolates that panel from the same width up).
+const PANELS = [['.hero', 1], ['.cta', -1]];
+if (matchMedia('(min-width: 981px)').matches) PANELS.push(['.dark-panel', -1]);
 
 // Tune here. Colors starting with -- are read from the palette tokens in tokens.css. Anything left out
-// (speed, wind, sway, rotationSpeed) uses the library's defaults.
+// (speed, wind, sway, rotationSpeed) uses the library's defaults. count is per panel. Snow is tuned in snow.js.
 export const SEASONS = {
   fall:   {enabled: true,  label: 'Leaves',   shapes: ['maple', 'oak'], colors: ['--ecru', '--amber'], count: 8, size: [12, 22], opacity: 0.85},
-  winter: {enabled: true,  label: 'Snow',     shapes: ['oval'], colors: ['#FFFFFF'], size: [3, 6], speed: [0.4, 0.9], rotationSpeed: [-0.2, 0.2], count: 25, opacity: 0.8},
+  winter: {enabled: true,  label: 'Snow',     colors: []},
   spring: {enabled: true,  label: 'Blossoms', shapes: ['oval'], colors: ['--flag', '--flag-deep'], size: [8, 14], count: 12},
   summer: {enabled: false, label: 'Summer',   shapes: ['oval'], colors: ['--sea'], size: [6, 10], count: 10},
 };
@@ -31,7 +40,7 @@ const forced = new URLSearchParams(location.search).get('season');
 const season = forced in SEASONS ? forced : seasonFor(new Date());
 const preset = SEASONS[season];
 
-if (preset.enabled){
+if (preset.enabled && !reduce){
   const run = () => {
     const root = getComputedStyle(document.documentElement);
     const {enabled, label, colors, ...options} = preset;
@@ -40,23 +49,30 @@ if (preset.enabled){
     html.classList.add(`fx-${season}`);
     const toggle = document.getElementById('seasonToggle');
     let on = read();
-    let fx = null;
+    let layers = null;
 
-    // The canvas is created on first use, so a visitor who switched it off never downloads the library.
-    const show = async () => {
-      fx ||= import('falling-leaves').then(({FallingLeaves}) =>
-        new FallingLeaves({...options, colors: resolved, zIndex: 70, respectReducedMotion: true, autoStart: false}));
-      const leaves = await fx;
-      html.classList.remove('fx-off');
-      if (on && !document.hidden) leaves.start();
+    // Only the panels on screen move, and nothing moves in a hidden tab. A panel off screen drops its canvas from the
+    // page altogether: a hidden one costs a phone's graphics chip nothing.
+    const sync = () => layers?.then(all => all.forEach(l => {
+      l.fx.canvas.style.display = l.seen ? '' : 'none';
+      on && l.seen && !document.hidden ? l.fx.start() : l.fx.stop();
+    }));
+    const build = async () => {
+      const make = season === 'winter'
+        ? await import('./snow.js').then(({Snow}) => at => new Snow(at))
+        : await import('falling-leaves').then(({FallingLeaves}) => at => new FallingLeaves({...options, ...at, colors: resolved, respectReducedMotion: true, autoStart: false}));
+      return PANELS.map(([sel, zIndex]) => [document.querySelector(sel), zIndex]).filter(([el]) => el).map(([container, zIndex]) => {
+        const layer = {fx: make({container, zIndex}), seen: false};
+        visible(container, v => { layer.seen = v; sync(); });
+        return layer;
+      });
     };
-    // stop() freezes the leaves in place, so the canvas is also hidden.
-    const hide = () => { html.classList.add('fx-off'); fx?.then(l => l.stop()); };
+    // The canvases are created on first use, so a visitor who switched it off never downloads anything.
+    const show = () => { layers ||= build(); html.classList.remove('fx-off'); sync(); };
+    // stop() freezes the pieces in place, so the canvases are also hidden.
+    const hide = () => { html.classList.add('fx-off'); sync(); };
 
-    document.addEventListener('visibilitychange', () => {
-      if (!fx || !on) return;
-      fx.then(l => document.hidden ? l.stop() : l.start());
-    });
+    document.addEventListener('visibilitychange', sync);
 
     if (toggle){
       // The GoatCounter event names the action the click performs (e.g. leaves-off), set before the click

@@ -57,10 +57,10 @@ function validate(list){
 function card(m, i, manifest){
   const cover = m.photos[0], cm = media(manifest, `field/${m.slug}/${cover.file}`);
   const count = m.photos.length + (m.video ? 1 : 0);
-  return `<li><button class="moment" type="button" data-moment="${esc(m.slug)}" data-cursor aria-haspopup="dialog" aria-label="${esc(`${m.title}, ${m.organization}, ${fmtDate(m.date)}. Open details`)}">
+  return `<li><button class="moment" type="button" data-moment="${esc(m.slug)}" data-cursor aria-haspopup="dialog" aria-label="${esc(`${m.title}${m.result ? `, ${m.result}` : ''}, ${m.organization}, ${fmtDate(m.date)}. Open details`)}">
   <div class="media">${picture(cm, {alt: '', sizes: '(max-width:680px) 84vw, (max-width:1100px) 46vw, 40vw', focus: cover.focus})}</div>
   <div class="top"><span>${String(i + 1).padStart(2, '0')}</span><span>${esc(fmtDate(m.date))}</span></div>
-  <div class="meta"><div><h3>${esc(m.title)}</h3><div class="pills"><span class="pill">${esc(m.organization)}</span><span class="pill">${esc(m.place)}</span></div></div>${count > 1 ? `<span class="yr">${count} ${m.video ? 'items' : 'photos'} ↗</span>` : ''}</div>
+  <div class="meta"><div><h3>${esc(m.title)}</h3>${m.result ? `<p class="result">${esc(m.result)}</p>` : ''}<div class="pills"><span class="pill">${esc(m.organization)}</span><span class="pill">${esc(m.place)}</span></div></div>${count > 1 ? `<span class="yr">${count} ${m.video ? 'items' : 'photos'} ↗</span>` : ''}</div>
 </button></li>`;
 }
 
@@ -144,7 +144,7 @@ export function renderResume(){
   return `<nav class="r-bar" aria-label="Résumé"><a class="r-back" href="/">← edimaessien.dev</a><a class="r-pdf" href="/resume.pdf" download="Edima-Essien-Resume.pdf"${track(['resume-pdf', 'Résumé PDF'])}>Download PDF ↓</a></nav>
 <main class="sheet-r">
   <header class="r-head">
-    <h1 class="r-name">${eSvg('r-e')}${esc(r.name)}</h1>
+    <h1 class="r-name">${esc(r.name)}</h1>
     <p class="r-headline">${esc(r.headline)}</p>
     <ul class="r-contact">${r.contact.map(c => `<li>${link(c.label, c.href, c.event)}</li>`).join('')}</ul>
   </header>

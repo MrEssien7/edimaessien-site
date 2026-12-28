@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Edima Essien · Turning data into decisions</title>
-<meta name="description" content="Edima Essien is a BComm Honours and Computer Science co-op student at the University of Windsor, building tools that make messy systems make sense. Open to a summer 2027 co-op.">
+<meta name="description" content="Edima Essien is a BComm Honours and Computer Science co-op student at the University of Windsor, building tools that make messy systems make sense.">
 <link rel="canonical" href="https://edimaessien.dev/">
 <!-- The still porcelain E is the first large thing on screen: fetch it with the HTML, not after the CSS. -->
 <link rel="preload" as="image" href="/media/stills/hero-front-desktop.webp" type="image/webp" fetchpriority="high" media="(min-width: 790px) and (prefers-reduced-motion: no-preference)">
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://edimaessien.dev/">
 <meta property="og:site_name" content="Edima Essien">
 <meta property="og:title" content="Edima Essien · Turning data into decisions">
-<meta property="og:description" content="BComm Honours and Computer Science co-op student at the University of Windsor. Data, systems and software. Open to a summer 2027 co-op.">
+<meta property="og:description" content="BComm Honours and Computer Science co-op student at the University of Windsor. Data, systems and software.">
 <meta property="og:image" content="https://edimaessien.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -68,7 +68,6 @@
     </div>
     <div class="hero-foot mono">
       <span class="hide-s">Scroll for more ✳</span>
-      <span class="live"><i></i>Open to summer 2027 co-op</span>
     </div>
   </header>
 
@@ -86,22 +85,42 @@
         <div class="top"><span>01</span><span>May – Aug 2026</span></div>
         <div class="meta">
           <h3 id="dsa-h">Data Source Assessment</h3>
-          <p class="outcome">Assessed 7 systems and documented 114+ fields in one data dictionary. One data quality finding saved $6,000+.</p>
+          <p class="outcome">Assessed 7 systems and documented 114+ fields, then told leadership what was ready to connect.</p>
           <div class="pills"><span class="pill">Co-op</span><span class="pill">Data Quality</span></div>
           <details class="case-more">
             <summary class="btn light" data-goatcounter-click="case-data-source-assessment" data-goatcounter-title="Data Source Assessment: read the case"><span class="when-closed">Read the case</span><span class="when-open">Close</span><span class="arr" aria-hidden="true">↓</span></summary>
             <div class="case-panel" role="region" aria-labelledby="dsa-h" data-lenis-prevent>
               <div><h4 class="label">Problem</h4><p>Data at the Office of the AVP External lived in seven separate systems. The question was how data moves through them, and whether it was ready to be integrated.</p></div>
-              <div><h4 class="label">What I did</h4><p>Over a 16-week co-op, I assessed all 7 systems and documented 114+ fields in a single data dictionary.</p></div>
-              <div><h4 class="label">Result</h4><p>I identified a data quality issue whose fix saved $6,000+, and delivered an integration readiness assessment to leadership.</p></div>
+              <div><h4 class="label">What I did</h4><p>Over a 16-week co-op, I assessed all 7 systems, documented 114+ fields, and wrote reports for both technical and non-technical readers.</p></div>
+              <div><h4 class="label">Result</h4><p>I delivered an integration readiness assessment to leadership.</p></div>
             </div>
           </details>
         </div>
       </article>
 
-      <a class="card" href="https://mressien7.github.io/windsor-essex-water-quality/" data-cursor>
+      <!-- Tend: a small working copy of the app's week, in the app's own colours. tend.js fills in real dates. -->
+      <a class="card tend" id="tendCard" href="https://plants.edimaessien.dev" data-cursor data-goatcounter-click="project-tend" data-goatcounter-title="Project: Tend">
+        <div class="t-app" aria-hidden="true">
+          <div class="t-stage">
+            <b class="t-day" id="tDay"></b><span class="t-date" id="tDate"></span>
+            <span class="t-num" id="tNum"></span>
+            <img class="on" src="/media/tend/anthurium-m.webp" width="371" height="554" alt="" loading="lazy" fetchpriority="low" decoding="async">
+            <img src="/media/tend/snake-m.webp" width="201" height="590" alt="" loading="lazy" fetchpriority="low" decoding="async">
+            <img src="/media/tend/cactus-m.webp" width="193" height="392" alt="" loading="lazy" fetchpriority="low" decoding="async">
+          </div>
+          <div class="t-strip" id="tStrip"></div>
+        </div>
+        <div class="top"><span>02</span><span>Dec 2026</span></div>
+        <div class="meta">
+          <h3>Tend</h3>
+          <p class="outcome">A plant care app that shows you which house plant to check, and when.</p>
+          <div class="pills"><span class="pill">Web App</span><span class="pill">JavaScript + Supabase</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://mressien7.github.io/windsor-essex-water-quality/" data-cursor data-goatcounter-click="project-water-quality" data-goatcounter-title="Project: Water Quality">
         <div class="media m-water"><svg id="waterSvg" aria-hidden="true"></svg></div>
-        <div class="top"><span>02</span><span>Oct 2026</span></div>
+        <div class="top"><span>03</span><span>Oct 2026</span></div>
         <div class="meta">
           <h3>Windsor–Essex Water Quality</h3>
           <p class="outcome">Maps open water quality data from 20 community science sites across Windsor–Essex.</p>
@@ -110,7 +129,7 @@
       </a>
 
       <!-- @drip-card -->
-      <a class="card" href="https://github.com/MrEssien7/drip" data-cursor>
+      <a class="card" href="https://github.com/MrEssien7/drip" data-cursor data-goatcounter-click="project-drip" data-goatcounter-title="Project: Drip">
         <div class="media m-drip">
           <div class="island" id="island" data-s="work">
             <div class="head"><span class="drop"></span><span class="hd"><b>weather-cli</b><span id="islSub">Read · forecast.ts</span></span><span class="chip" id="islChip">Working</span></div>
@@ -128,7 +147,7 @@
   }));
 }</pre></div>
         </div>
-        <div class="top"><span>03</span><span>Oct 2026</span></div>
+        <div class="top"><span>04</span><span>Oct 2026</span></div>
         <div class="meta">
           <h3>Drip</h3>
           <p class="outcome">A Windows app for approving AI coding commands from the top of your screen.</p>
@@ -137,18 +156,6 @@
         <div class="bar"><i id="dripBar"></i></div>
       </a>
       <!-- /@drip-card -->
-
-      <div class="card short">
-        <div class="media m-cpu">
-          <div class="gantt" id="gantt"></div>
-        </div>
-        <div class="top"><span>04</span><span>In progress</span></div>
-        <div class="meta">
-          <h3>CPU Scheduling Simulator</h3>
-          <p class="outcome">Simulates 5 CPU scheduling algorithms in Python, including Round Robin.</p>
-          <div class="pills"><span class="pill">Python</span><span class="pill">Operating Systems</span></div>
-        </div>
-      </div>
 
       <a class="tile-cta" href="https://github.com/MrEssien7" data-goatcounter-click="github" data-goatcounter-title="GitHub">
         <span class="label">( More )</span>
@@ -188,10 +195,9 @@
     <span class="label">( About ) ↓</span>
     <div class="sec-head"><h2 class="big" id="about-h">The person behind it</h2></div>
     <div class="bento">
-      <div class="b stat"><strong><span data-count="114">114</span><em>+</em></strong><span>Fields documented in one data dictionary</span></div>
-      <div class="b stat"><strong><em>$</em><span data-count="6">6</span>K<em>+</em></strong><span>Saved by one data quality finding</span></div>
-      <div class="b globe"><div class="gtop"><b>Based in Windsor, Ontario</b><span class="mono"><i></i>Open to summer 2027 co-op</span></div><canvas id="globe" aria-hidden="true"></canvas></div>
-      <div class="b stat wide"><strong><span data-count="7">7</span></strong><span>Institutional systems assessed</span></div>
+      <div class="b stat"><strong><span data-count="7">7</span></strong><span>Institutional systems assessed</span></div>
+      <div class="b stat"><strong><span data-count="114">114</span><em>+</em></strong><span>Fields documented</span></div>
+      <div class="b globe"><div class="gtop"><b>Based in Windsor, Ontario</b></div><canvas id="globe" aria-hidden="true"></canvas></div>
       <div class="b portrait"><!-- @portrait --><div class="cap mono"><span>Edima Essien</span><span>Windsor, ON</span></div></div>
       <div class="b bio">
         <div>
@@ -200,7 +206,7 @@
         </div>
         <p>I work as a Data &amp; Reporting Analyst Support Student in the Office of the AVP External, after a 16-week co-op there assessing how data moves through seven systems. Most organizational problems turn out to be data problems, so I study both: the business that needs an answer, and the software that can give one.</p>
         <dl class="now-list">
-          <div><dt>Building</dt><dd>Drip and this site</dd></div>
+          <div><dt>Building</dt><dd>Tend, a plant care app</dd></div>
           <div><dt>Leading</dt><dd>VP Special Projects, Net Impact Odette</dd></div>
           <div><dt>Reading</dt><dd>The 21 Irrefutable Laws of Leadership</dd></div>
         </dl>
@@ -251,10 +257,10 @@
       <div><h3>Edima Essien</h3><span>Windsor, Ontario<br>edimaessien.dev</span></div>
       <div><h3>Index</h3><ul><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#about">About</a></li><li><a href="#field">In the field</a></li><li><a href="#experience">Experience</a></li></ul></div>
       <div><h3>Socials</h3><ul><li><a href="https://www.linkedin.com/in/edima-essien-27a938329" data-goatcounter-click="linkedin" data-goatcounter-title="LinkedIn">LinkedIn</a></li><li><a href="https://github.com/MrEssien7" data-goatcounter-click="github" data-goatcounter-title="GitHub">GitHub</a></li></ul></div>
-      <div><h3>Projects</h3><ul><li><a href="https://github.com/MrEssien7/drip">Drip</a></li><li><a href="https://mressien7.github.io/windsor-essex-water-quality/">Water Quality</a></li></ul></div>
+      <div><h3>Projects</h3><ul><li><a href="https://plants.edimaessien.dev">Tend</a></li><li><a href="https://github.com/MrEssien7/drip">Drip</a></li><li><a href="https://mressien7.github.io/windsor-essex-water-quality/">Water Quality</a></li></ul></div>
     </div>
   </section>
-  <div class="legal mono"><span>© 2026 Edima Essien</span><button type="button" class="season-toggle" id="seasonToggle" aria-pressed="true" hidden>Leaves: on</button><span>Colours from Sanzo Wada's Dictionary of Color Combinations, No. 167 &amp; 202</span></div>
+  <div class="legal mono"><span>© Edima Essien</span><button type="button" class="season-toggle" id="seasonToggle" aria-pressed="true" hidden>Leaves: on</button><span>Colours from Sanzo Wada's Dictionary of Color Combinations, No. 167 &amp; 202</span></div>
 </main>
 
 <dialog class="fd" id="fieldDialog" aria-labelledby="fd-title" data-lenis-prevent>
