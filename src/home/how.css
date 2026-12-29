@@ -50,7 +50,7 @@
 @media(min-width:900px) and (max-height:770px){.scrub .steps h3{font-size:clamp(32px,3vw,44px)}.scrub .steps h3 i{width:34px;height:34px;font-size:17px}.scrub .steps p{font-size:18px;margin-top:12px}.scrub .steps .tags{margin-top:14px}}
 @media(max-width:899px){
  .how-l{font-size:17px}.steps{grid-template-columns:1fr}
- .scrub{scroll-margin-top:-60px}.scrub .how-l{top:74px}
+ .scrub .how-l{top:74px}
  .scrub .how-in h2{top:calc(100% - var(--wy));width:auto;right:0;font-size:clamp(29px,min(8.6vw,6.2svh),50px);line-height:1.06;letter-spacing:-.04em;transform:none}.scrub.is-go .how-in h2{transform:translateY(-12px)}
  .scrub .steps li{right:0;width:auto;top:calc(100% - var(--wy));bottom:auto}.scrub .steps h3{font-size:29px;gap:12px}.scrub .steps h3 i{width:31px;height:31px;font-size:16px}.scrub .steps p{font-size:17px;margin-top:10px}.scrub .steps .tags{margin-top:13px}.scrub .steps .two{margin-top:16px}
  .scrub .rail{display:none}.scrub .track{top:calc(100% - var(--wy) - 24px);bottom:auto;height:4px;column-gap:6px}
