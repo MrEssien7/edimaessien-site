@@ -1,5 +1,4 @@
-// /resume: analytics, the shared fonts, palette and the résumé styles. No animation (no seasonal particles either), nothing to pause.
+// /resume: the visitor counter and the résumé's styles. No animation, nothing to pause.
 import './lib/analytics.js';
-import './styles/fonts.css';
-import './styles/tokens.css';
+import './styles/type.css';
 import './styles/resume.css';

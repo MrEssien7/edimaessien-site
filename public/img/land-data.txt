@@ -1,0 +1,41 @@
+The map data behind Land, as used on edimaessien.dev
+====================================================
+
+Two files:
+  land.json          1,221 buildings, streets, water and parks around one bus stop in downtown Windsor, Ontario
+  land-streets.json  every street, lane and path in Windsor you can walk, and how many buildings each 500 m square holds
+
+LICENCE
+Both files are databases made from OpenStreetMap, and are offered to anyone under the
+Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+(c) OpenStreetMap contributors: https://www.openstreetmap.org/copyright
+Some building outlines and most building heights come from Natural Resources Canada
+("Automatically Extracted Buildings", flown in 2017).
+Contains information licensed under the Open Government Licence - Canada:
+https://open.canada.ca/en/open-government-licence-canada
+
+THE GRID
+Metres, turned 16 degrees so it lines up with the riverfront. x points west along the river, z points north to Detroit.
+x = 0, z = 0 is 24.6 m north and 7.4 m west of 42.31845, -83.0438.
+
+land.json
+"data" is base64. Decoded, it is a list of whole numbers, two bytes each, little-endian, signed.
+Positions are in tenths of a metre, measured from x = -210.76, z = -224.66.
+  number of buildings, then for each: corners (add 1024 if it has a gable roof), height in tenths of a metre,
+    a number that decides which windows are lit (made up), then x and z of each corner
+  number of streets, then for each: points + 256 x kind (0 footpath, 1 lane, 2 local, 3 main, 4 highway),
+    width in tenths of a metre, then x and z of each point
+  number of water areas, then for each: corners, then x and z of each corner
+  number of parks, in the same form as water
+Outlines are slightly simplified, more so further from the bus stop.
+
+land-streets.json
+"n", "e" and "b" are base64, two bytes a number, little-endian.
+  n  signed: x and z of each junction, in half metres
+  e  unsigned, five numbers for each piece of street: from junction, to junction,
+     name (place in "names", counted from 1, 0 for none) + 4096 x kind (0 street, 1 lane, 2 path),
+     length in metres, number of bends
+  b  signed: x and z of each bend, in half metres, piece after piece
+  names  the street names
+  s      for each 500 m square: column, row, buildings in it
+  city, water, parks  outlines in metres: x, z, x, z and so on

@@ -1,13 +1,30 @@
 # edimaessien.dev
 
-Portfolio site for Edima Essien. Vite, vanilla JavaScript, three.js, GSAP + ScrollTrigger and Lenis.
+Portfolio site for Edima Essien. Hand-written HTML, CSS and JavaScript with no libraries: canvas films, a small WebGL city
+and scroll-driven pictures. Vite only puts the pages together.
 
 ```sh
 npm install
 npm run dev      # local dev server
-npm run build    # production build to dist/
+npm run build    # production build to dist/, then prints /resume/ to resume.pdf
 npm run preview  # serve dist/ locally
+npm run og       # retake the shared-link picture (after a build)
+npm run icons    # redraw the icons from the signature
 ```
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Front page, in parts | `src/home/*.html`, put together by `plugins/home.js` |
+| Its styles and scripts | `src/home/*.css`, `src/home/*.js` (plain scripts sharing one scope, in the order `plugins/home.js` lists) |
+| Project pages and their facts | `MADE` in `src/home/sheet.js` |
+| The interactive piece behind each "Lights on" | `src/home/exhibits.js` |
+| Quotes from people | `PEOPLE` in `src/home/life.js`. A line goes up only once that person has approved it |
+| Résumé page and PDF | `content/resume.json` |
+| Pictures, data, font | `public/img`, `public/fonts` |
+
+Every number and claim on the page should trace back to something real. Pictures made in 3D say so.
 
 Live at https://edimaessien.dev.
 
@@ -27,4 +44,11 @@ Live at https://edimaessien.dev.
 - **mressien7.github.io/e**: GitHub Pages turned off for the `e` repo (its only build never published).
   The repo is untouched and its website field points to edimaessien.dev.
 
-Colours from Sanzo Wada's *A Dictionary of Color Combinations*, No. 167 and 202.
+## Credits
+
+- Typeface: [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), SIL Open Font License (`public/fonts/LICENSE.txt`).
+- Map data on the Land page: © OpenStreetMap contributors, offered under the Open Database License, with heights from Natural
+  Resources Canada. Contains information licensed under the Open Government Licence - Canada. See `public/img/land-data.txt`.
+- Water readings: RAEON community science sites, [DataStream](https://doi.org/10.25976/zu5d-w808).
+
+The look before this one (October to December 2026) is in the history under the tag `old-look`.
