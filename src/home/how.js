@@ -24,20 +24,19 @@ function cut(M,name){const B=Array(M.n),cuts=[0];M.o.forEach(i=>cuts.push(cuts.a
  return{load,drop,near,pair,at,lo,put}}
 /* ---- how it works: a problem taken apart by your own scrolling ---- */
 (()=>{const sec=$('#how'),st=$('.stage',sec),cv=$('.reel',sec),x=cv.getContext('2d'),li=$$('.steps>li',sec),h2=$('.how-in h2',sec),rb=$$('.rail button',sec),bars=$$('.track b',sec),track=$('.track',sec),mk=$('.marks',sec),rope=$('.rope path',sec),tow=$('.tow',sec);
- /* in screens of scrolling: where each step begins, where the car leaves, where the next part has arrived.
-    A step is about one swipe. Everything it changes happens in the first RAMP of it; the rest drifts, so your thumb always moves something. */
- const PACE={wide:{AT:[.22,.86,1.58,2.24,2.90],OUT:3.54,END:4.30,RAMP:.26},tall:{AT:[.16,.74,1.40,2.02,2.64],OUT:3.24,END:3.90,RAMP:.24}};
- /* what the film shows when a step has settled, and how far it has drifted by the next one */
- const REST=[[.085,.182],[.438,.478],[.614,.660],[.862,.90],[.90,.90]];
- let M,F,Q,K,wide,L0,LN;const mode=()=>{const k=big.matches?'wide':'tall';wide=big.matches;M=FILM[k];F=cut(M,k);L0=M.t.findIndex(t=>t>=.8999);LN=M.n-L0;cv.width=M.w;cv.height=M.h;
-  Q=PACE[k];K=[[-.8,0],[Q.AT[0],.05]];REST.forEach(([a,b],i)=>K.push([Q.AT[i]+Q.RAMP,a],[(Q.AT[i+1]??Q.OUT)-.01,b]))};mode();
+ /* in screens of scrolling: where each step begins, where the car leaves, where the next part has arrived. A step is about one swipe. */
+ const PACE={wide:{AT:[.22,.86,1.58,2.24,2.90],OUT:3.54,END:4.30},tall:{AT:[.16,.74,1.40,2.02,2.64],OUT:3.24,END:3.90}};
+ /* what the film shows as a step begins, and how far your thumb has drawn it on by the end.
+    Between one step and the next it plays through by itself, so it always finishes the move and never stops half way. */
+ const REST=[[.05,.182],[.438,.478],[.614,.660],[.862,.90],[.90,.90]];
+ let M,F,Q,wide,L0,LN;const mode=()=>{const k=big.matches?'wide':'tall';wide=big.matches;M=FILM[k];F=cut(M,k);L0=M.t.findIndex(t=>t>=.8999);LN=M.n-L0;cv.width=M.w;cv.height=M.h;Q=PACE[k]};mode();
  const NAMES=[['base','People'],['shell','Systems'],['stator','Root cause','mk-r'],['rotor','What works','mk-k'],['rear','Constraints'],['blades','Process'],['front','Symptoms']];
  mk.innerHTML=NAMES.map(([k,n,c],i)=>`<span class="mk ${c||''}" style="--n:${i}"><i></i><u></u><b>${n}</b></span>`).join('');const tags=$$('.mk',mk);let geo=null,LB=[];
  const dot=1/Math.min(3,devicePixelRatio||1),px=v=>Math.round(v/dot)*dot+'px';
- const film=y=>{for(let i=0;i<K.length-1;i++)if(y<=K[i+1][0])return mix(K[i][1],K[i+1][1],clamp((y-K[i][0])/(K[i+1][0]-K[i][0])));return .9};
+ const film=(s,y)=>s<0?.05*clamp((y+.8)/(Q.AT[0]+.8)):s>4?.9:mix(...REST[s],clamp((y-Q.AT[s])/((Q.AT[s+1]??Q.OUT)-Q.AT[s])));
  function size(){const W=st.offsetWidth,H=st.offsetHeight;let w,h,l,t,wy=0;
   if(wide){w=Math.min(Math.max(W,2*H),W*1.16);h=w/2;l=(W-w)/2;t=h<H?(H-h)*.30:(H-h)/2}
-  else{/* the words get the room they need at the foot of the screen, the film gets the rest */wy=Math.max(...li.map(e=>e.offsetHeight),h2.offsetHeight)+30;h=Math.min(W*4/3,H*.82,(H-wy-46)/.80);w=h*.75;l=(W-w)/2;t=clamp((H-h-128)*.55,18,96)}
+  else{/* the words get the room they need at the foot of the screen, the film gets the rest */wy=Math.max(...li.map(e=>e.offsetHeight),h2.offsetHeight)+30;h=Math.min(W*4/3,H*.82,(H-wy-58)/.80);w=h*.75;l=(W-w)/2;t=clamp((H-h-128)*.55,18,96)}
   sec.style.setProperty('--wy',wy+'px');geo={W,H,w,h,l,t};mk.classList.toggle('side',!wide);cv.style.cssText=`width:${w}px;height:${h}px;left:${l}px;top:${t}px`;geo.road=wide?track.offsetTop+1-(t+M.ground*h):0;geo.low=wide?clamp(li[1].offsetTop-22-(t+.514*h),-.03*h,.066*h):clamp(H-wy-40-(t+.838*h),-.062*h,-.042*h);geo.up=clamp(t+.172*h+geo.low-52,54,Math.max(H*.155,108));LB=tags.map(m=>$('b',m).offsetWidth);dirty=1;was={}}
  const lay=t=>[wide?Math.min(geo.w*.045,geo.W*.97-geo.l-geo.w*.87)*ss(.70,.88,t):0,geo.low*ss(wide?.31:.20,.395,t)*(1-ss(.475,.57,t))+geo.road*ss(.68,.88,t)];
  function names(t,ox,oy,up=geo.up){const G=geo,i=clamp(F.lo(t)-M.from,0,M.s.base.length-2),z=i+M.from,k=clamp((t-M.t[z])/(M.t[z+1]-M.t[z]));tags.forEach((m,n)=>{const S=M.s[NAMES[n][0]],a=mix(S[i][0],S[i+1][0],k),b=mix(S[i][1],S[i+1][1],k),X=G.l+ox+a*G.w,Y=G.t+oy+b*G.h,[l,d,w]=m.children;
@@ -48,20 +47,20 @@ function cut(M,name){const B=Array(M.n),cuts=[0];M.o.forEach(i=>cuts.push(cuts.a
   const lay=()=>{geo={W:cv.offsetWidth,H:cv.offsetHeight,w:cv.offsetWidth,h:cv.offsetHeight,l:cv.offsetLeft,t:cv.offsetTop};mk.classList.toggle('side',!wide);LB=tags.map(m=>$('b',m).offsetWidth);names(.42,0,0,cv.offsetTop+geo.h*.03)};
   seen(sec,()=>{lay();const im=new Image;im.onload=()=>{x.clearRect(0,0,M.w,M.h);x.drawImage(im,0,0)};im.src=`img/how-${wide?'wide':'tall'}-still.webp`},null,'900px');addEventListener('resize',lay);document.fonts?.ready.then(lay);return}
  sec.classList.add('scrub');$('#page').classList.add('is-towed');tow.append($('.work .lead'));const long=()=>sec.style.setProperty('--long',Q.END+1.06);long();
- const f=new Spring(0,.88),car=new Spring(0,.42);let step=-2,soft=0,last='',lit=false,then=0;
+ const f=new Spring(0,1.25),car=new Spring(0,.42);let step=-2,soft=0,last='',lit=false,then=0;
  const put=(k,v,go)=>{if(was[k]!==v){was[k]=v;go(v)}};
- function frame(T,dt){if(!geo||geo.W!==st.offsetWidth||geo.H!==st.offsetHeight)size();const G=geo,{AT,OUT,END,RAMP}=Q,y=-sec.getBoundingClientRect().top/G.H,fresh=T-then>.4;then=T;
+ function frame(T,dt){if(!geo||geo.W!==st.offsetWidth||geo.H!==st.offsetHeight)size();const G=geo,{AT,OUT,END}=Q,y=-sec.getBoundingClientRect().top/G.H,fresh=T-then>.4;then=T;
   let s=-1;AT.forEach((a,i)=>{if(y>=a-(i<=step?.03:0))s=i});if(y>=OUT-(step===5?.03:0))s=5;
   if(s!==step){step=s;sec.classList.toggle('is-go',s>=0);sec.classList.toggle('is-off',s===5);li.forEach((l,i)=>{l.classList.toggle('on',i===s);l.classList.toggle('is-past',i<s);$$('a',l).forEach(a=>a.tabIndex=i===s?0:-1)});rb.forEach((b,i)=>{b.classList.toggle('on',i<=s);i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
   /* what answers the thumb directly: five bars filling, and the words riding up a little as you go */
   const E=[0,...AT.slice(1),OUT];bars.forEach((b,i)=>put('b'+i,clamp((y-E[i])/(E[i+1]-E[i])).toFixed(3),v=>b.style.transform=`scaleX(${v})`));
   const ride=wide?30:24;for(let i=Math.max(0,s-1);i<=Math.min(4,s+1);i++){const q=(y-AT[i])/((AT[i+1]??OUT)-AT[i]);put('l'+i,px((.5-clamp(q,-.4,1.5))*ride),v=>li[i].style.translate='0 '+v)}if(s<1)put('h',px(-clamp(y/AT[0],-1,1.6)*ride*.6),v=>h2.style.translate='0 '+v);
-  f.to=film(y);if(fresh){f.v=f.to;f.s=0}else f.step(dt);if(f.still&&f.v!==f.to){f.v=f.to;f.s=0}const cur=clamp(f.v,0,.9);
+  f.to=film(s,y);if(fresh){f.v=f.to;f.s=0}else f.step(dt);if(f.still&&f.v!==f.to){f.v=f.to;f.s=0}const cur=clamp(f.v,0,.9);
   /* handing over: it first takes up the slack in the rope, then drives off with the next part of the page tied to it */
-  const SL=wide?88:44,slack=SL*.7,roll=ss(AT[4]+RAMP,OUT,y)*slack,go=clamp((y-OUT)/(END-OUT));car.to=roll+(G.W+SL-slack)*go**1.25;if(fresh||y>=END+.05){car.v=car.to;car.s=0}else car.step(dt);if(Math.abs(car.v-car.to)<.15&&Math.abs(car.s)<4){car.v=car.to;car.s=0}
+  const SL=wide?88:44,slack=SL*.7,roll=ss(AT[4]+.24,OUT,y)*slack,go=clamp((y-OUT)/(END-OUT));car.to=roll+(G.W+SL-slack)*go**1.25;if(fresh||y>=END+.05){car.v=car.to;car.s=0}else car.step(dt);if(Math.abs(car.v-car.to)<.15&&Math.abs(car.s)<4){car.v=car.to;car.s=0}
   const d=Math.max(0,car.v),X=G.W-Math.max(0,d-SL),[ox,oy]=lay(cur),hx=G.l+ox+M.hitch[0]*G.w-d,hy=G.t+oy+M.hitch[1]*G.h;
   put('cv',`translate3d(${(ox-d).toFixed(2)}px,${oy.toFixed(2)}px,0)`,v=>cv.style.transform=v);put('built',cur>.865,v=>sec.classList.toggle('is-built',v));
-  put('tow',X.toFixed(2),()=>{tow.style.visibility=X<G.W?'visible':'';tow.style.transform=`translate3d(${X}px,0,0)`;const r=Math.min(52,X)+'px';tow.style.borderRadius=`${r} 0 0 ${r}`;tow.classList.toggle('home',X<2);sec.dataset.clear=X<G.W*.4?1:''});
+  put('tow',X.toFixed(2),()=>{tow.style.visibility=X<G.W?'visible':'';tow.style.transform=`translate3d(${X}px,0,0)`;const r=Math.min(52,X)+'px';tow.style.borderRadius=`${r} 0 0 ${r}`;tow.classList.toggle('home',X<2);const c=X<G.W*.4?'1':'';if((sec.dataset.clear||'')!==c){sec.dataset.clear=c;/* the top bar picks its colour by this */dispatchEvent(new Event('scroll'))}});
   if(cur>.85)put('rope',`${hx.toFixed(1)} ${hy.toFixed(1)} ${X.toFixed(1)}`,()=>{tow.style.setProperty('--ring',hy+'px');const sag=Math.sqrt(Math.max(0,SL-d))*(wide?9:6);rope.setAttribute('d',`M${hx} ${hy}Q${(hx+X)/2} ${hy+sag*1.4} ${X} ${hy}`)});
   /* the parts are named once they have come to rest */
   const on=cur>.372&&cur<.480&&Math.abs(f.s)<.42;if(on!==lit){lit=on;sec.classList.toggle('is-named',on)}if(cur>.33&&cur<.52)put('names',cur.toFixed(4)+oy.toFixed(1),()=>names(cur,ox,oy));
