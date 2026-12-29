@@ -35,6 +35,12 @@ Live at https://edimaessien.dev.
 - **HTTPS:** a Let's Encrypt certificate that Netlify provisions and renews automatically. `.dev` is HSTS-preloaded, so HTTPS is required.
 
 
+## The fan in "How it works"
+
+`public/img/how-tall.webp` (phones) and `how-wide.webp` (laptops) each hold a whole film: small trimmed pictures, one behind
+the other in a single file. `src/home/film.js` says where each one starts, when it happens and where it sits on the screen, and
+`cut()` in `src/home/how.js` opens them one by one as the section comes near. An image viewer shows only the first picture.
+
 ## Old sites (retired October 2026)
 
 - **edima-essien.netlify.app** (separate Netlify site, drag-and-drop deploys, no repo) now serves only a
@@ -51,4 +57,4 @@ Live at https://edimaessien.dev.
   Resources Canada. Contains information licensed under the Open Government Licence - Canada. See `public/img/land-data.txt`.
 - Water readings: RAEON community science sites, [DataStream](https://doi.org/10.25976/zu5d-w808).
 
-The look before this one (October to December 2026) is in the history under the tag `old-look`.
+The look before this one (October to December 2026) is commit `b75b31b`: check it out, or publish its deploy again in Netlify.
