@@ -85,3 +85,7 @@
  .ticks{grid-template-columns:repeat(15,1fr);gap:5px}
 }
 @media(max-width:899px){.is-deep .shut:not(:focus-visible){opacity:0;transform:translateY(-16px);pointer-events:none;transition:transform .3s,opacity .2s}}
+
+.art.tale{margin:clamp(56px,6vw,92px) 0 0 400px}@media(max-width:899px){.art.tale{margin-left:0;width:100%}}.art.tale p{color:var(--dim)}.art.tale b,.art.tale p:last-child{font-weight:500;color:var(--ink)}.art.tale p:last-child{font-weight:400}
+.solo>div{padding:clamp(48px,6.4vw,104px) 24px clamp(84px,7.6vw,124px)}.solo img{width:min(760px,100%);filter:drop-shadow(0 34px 44px rgba(20,40,8,.38))}
+@media(max-width:899px){.solo>div{padding:44px 16px 92px;overflow:visible}.solo img{flex:0 1 auto;width:100%}.real.solo figcaption{left:12px;right:12px;bottom:12px}}

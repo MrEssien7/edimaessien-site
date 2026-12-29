@@ -7,7 +7,7 @@ const HOME = path.resolve(import.meta.dirname, '..', 'src', 'home');
 const PARTS = ['hero', 'projects', 'trio', 'services', 'how', 'work', 'life', 'end', 'sheet'];
 const CSS = ['base', 'projects', 'cards', 'how', 'life', 'sheet', 'ex'];
 // Plain scripts that share one scope, so the order matters: base.js first, sheet.js last.
-const JS = ['base', 'hero', 'tend', 'land', 'drip', 'queue', 'water', 'projects', 'cards', 'film', 'how', 'life', 'exhibits', 'sheet'];
+const JS = ['base', 'hero', 'tend', 'land', 'drip', 'ours', 'water', 'projects', 'cards', 'film', 'how', 'life', 'exhibits', 'sheet'];
 const read = f => fs.readFileSync(path.join(HOME, f), 'utf8').trim();
 
 function body(){
