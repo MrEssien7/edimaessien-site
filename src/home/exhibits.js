@@ -90,15 +90,15 @@ EX.drip=el=>{const CMD=['npm test','git push origin main','rm -rf dist','npm ins
  /* counts only if the press began on the same button */
  $$('.isl button',el).forEach(b=>{b.addEventListener('pointerdown',()=>down=b);b.addEventListener('click',e=>{if(e.detail&&down!==b)return;answer(b.className==='yes')})});ask.onclick=go;print('> waiting');face(0,'work');place(0);return{stop(){alive=false;sleep(frame)}}};
 
-/* Ours: the first exercise, small enough to run in a page. One room, any number of windows on it */
-EX.ours=el=>{const IP={A:'10.9.0.5',B:'10.9.0.6',M:'10.9.0.105'},MAC={A:'02:42:0a:09:00:05',B:'02:42:0a:09:00:06',M:'02:42:0a:09:00:69'},me=Math.random().toString(36).slice(2,8);
+/* VirTeam: the first exercise, small enough to run in a page. One room, any number of windows on it */
+EX.virteam=el=>{const IP={A:'10.9.0.5',B:'10.9.0.6',M:'10.9.0.105'},MAC={A:'02:42:0a:09:00:05',B:'02:42:0a:09:00:06',M:'02:42:0a:09:00:69'},me=Math.random().toString(36).slice(2,8);
  el.innerHTML=`<div class="ou-b"><canvas role="img" aria-label="Two tins joined by a string, and a third one, M, waiting beside it"></canvas><p class="ou-n" aria-live="polite" hidden></p></div>
   <form class="ou-f"><label><span>A tells B</span><input maxlength="26" value="Meet at 9" autocomplete="off" spellcheck="false" enterkeyhint="send"></label><button class="chip" data-k="send">Send</button></form>
   <div class="ou-c"><button class="chip" data-k="attack" style="--h:#b93a20">Attack</button><button class="chip" data-k="defend" style="--h:#1b3f8f">Defend</button><button class="chip" data-k="save">Save point</button><button class="chip" data-k="reset">Reset</button><button class="chip ou-w" data-k="window">Open a second window</button></div>
   <p class="ou-say" aria-live="polite"></p>
   <div class="ou-g"><div><h3>What A and B believe</h3><table><thead><tr><th>On</th><th>Address</th><th>Belongs to</th></tr></thead><tbody></tbody></table><div class="ou-s" hidden><h3>Save points</h3><ul></ul></div></div><div><h3>Live activity</h3><ol class="ou-l"></ol></div></div>
   <p class="fine">A simulation of the first exercise, running in this page. The real room runs it on separate lab machines. Based on the ARP (Address Resolution Protocol) lab from <a href="https://seedsecuritylabs.org/" target="_blank" rel="noopener">SEED Labs</a>, by Wenliang Du.</p>`;
- const cv=$('canvas',el),S=Ours(cv,false),say=$('.ou-say',el),inp=$('input',el),body=$('tbody',el),list=$('.ou-l',el),note=$('.ou-n',el),saves=$('.ou-s ul',el);let alive=true,on=false,g=false,log=[],kept=[],seenM='',room;
+ const cv=$('canvas',el),S=VirTeam(cv,false),say=$('.ou-say',el),inp=$('input',el),body=$('tbody',el),list=$('.ou-l',el),note=$('.ou-n',el),saves=$('.ou-s ul',el);let alive=true,on=false,g=false,log=[],kept=[],seenM='',room;
  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const speak=h=>{if(h!==seenM){seenM=h;swap(say,h)}};
  const cache=()=>{const bad=on&&!g,row=(h,p)=>`<tr class="${bad?'bad':g?'kept':''}"><td>${h}</td><td>${IP[p]}</td><td><code>${MAC[bad?'M':p]}</code><small>${bad?'M, pretending':g?p+', pinned':p}</small></td></tr>`;body.innerHTML=row('A','B')+row('B','A');cv.setAttribute('aria-label',bad?'The string now runs down through M, so every message passes through it':g?'The string runs inside a glass tube, straight from A to B':'Two tins, A and B, joined by a string. A third one, M, waits beside it')};
@@ -120,14 +120,14 @@ EX.ours=el=>{const IP={A:'10.9.0.5',B:'10.9.0.6',M:'10.9.0.105'},MAC={A:'02:42:0
  /* the room: any other window open on this page is in here too, with its own pointer */
  const people=new Map;const count=()=>{const n=people.size;note.hidden=!n;if(n)note.textContent=`${n+1} windows in this room`;$('.ou-w',el).textContent=n?'Open another window':'Open a second window'};
  const drop=id=>{people.delete(id);S.guests.delete(id);count()};let beat_=0;
- if('BroadcastChannel'in window){room=new BroadcastChannel('ours-room');room.onmessage=e=>{const d=e.data||{};if(!alive||!d.id||d.id===me)return;if(d.k==='bye')return drop(d.id);if(!people.has(d.id)){people.set(d.id,0);S.guests.set(d.id,{name:'Other window'});count();if(d.k==='hi')room.postMessage({id:me,k:'state',o:{on,g,kept,log}})}people.set(d.id,Date.now());
+ if('BroadcastChannel'in window){room=new BroadcastChannel('virteam-room');room.onmessage=e=>{const d=e.data||{};if(!alive||!d.id||d.id===me)return;if(d.k==='bye')return drop(d.id);if(!people.has(d.id)){people.set(d.id,0);S.guests.set(d.id,{name:'Other window'});count();if(d.k==='hi')room.postMessage({id:me,k:'state',o:{on,g,kept,log}})}people.set(d.id,Date.now());
    if(d.k==='state'){if(!log.length){on=!!d.o.on;g=!!d.o.g;kept=d.o.kept||[];log=(d.o.log||[]).map(l=>[l[0],l[1],l[2]?'Other window':'']);S.act.set({on,g});cache();keep();if(log.length){const l=log.shift();write(...l)}speak('<b>You’re in the same room.</b> Move your pointer and watch the other window.')}}else if(d.k==='at'){const q=S.guests.get(d.id);if(q){q.x=d.o.x;q.y=d.o.y;if(d.o.x==null)q.sx=q.sy=null}}else if(DO[d.k]&&d.o)take(d.k,d.o,'Other window')};
   room.postMessage({id:me,k:'hi'});beat_=setInterval(()=>{room.postMessage({id:me,k:'here'});for(const[id,t]of people)if(t&&Date.now()-t>70000)drop(id)},4000);let last=0;const stage_=$('.ou-b',el);
   stage_.addEventListener('pointermove',e=>{const n=performance.now();if(!people.size||n-last<33)return;last=n;const r=cv.getBoundingClientRect();room.postMessage({id:me,k:'at',o:{x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5}})});stage_.addEventListener('pointerleave',()=>people.size&&room.postMessage({id:me,k:'at',o:{x:null}}))}
  else $('.ou-w',el).hidden=true;
  const bye=()=>{room?.postMessage({id:me,k:'bye'})};addEventListener('pagehide',bye);
  $('.ou-f',el).onsubmit=e=>{e.preventDefault();const m=inp.value.trim();if(!m){inp.focus();return}run('send',{m})};
- $('.ou-c',el).onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;if(k==='window'){const u=new URL(location.href);u.search='?lab';u.hash='ours';window.open(u,'_blank','noopener');return}run(k)};
+ $('.ou-c',el).onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;if(k==='window'){const u=new URL(location.href);u.search='?lab';u.hash='virteam';window.open(u,'_blank','noopener');return}run(k)};
  saves.onclick=e=>{const b=e.target.closest('button');if(b)run('load',{s:kept[b.dataset.i]})};
  const frame=(T,dt)=>{sized(cv);S.frame(T,dt)};S.load();cache();say.innerHTML=LINES.idle;seenM=LINES.idle;still();const ro=new ResizeObserver(()=>{sized(cv);S.frame(0,0)});ro.observe(cv);let up=0;seen(cv,()=>{up=1;tins(still0);if(!calm.matches)wake(frame)},()=>{up=0;sleep(frame)},'40px');function still0(){if(alive)S.frame(0,0)}
  return{go(){},stop(){alive=false;bye();room?.close();clearInterval(beat_);removeEventListener('pagehide',bye);sleep(frame);ro.disconnect()}}};

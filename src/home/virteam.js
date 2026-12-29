@@ -1,11 +1,11 @@
-/* ---- Ours: two tins on a string, one more that wants to listen, and everybody's hands on it at once ---- */
+/* ---- VirTeam: two tins on a string, one more that wants to listen, and everybody's hands on it at once ---- */
 const TIN={};for(const n of['a','b','m'])TIN[n]={im:null,sh:null,n:0};
-function tins(cb){for(const n in TIN){const q=TIN[n];if(q.im?.complete&&q.sh){cb&&cb();continue}if(!q.im){q.im=new Image;q.im.src=`img/ours-${n}.webp`}
+function tins(cb){for(const n in TIN){const q=TIN[n];if(q.im?.complete&&q.sh){cb&&cb();continue}if(!q.im){q.im=new Image;q.im.src=`img/virteam-${n}.webp`}
  q.im.decode().then(()=>{if(!q.sh){/* its shadow: the same shape, small and soft */const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=64;x.globalAlpha=.075;for(let i=0;i<26;i++){const a=i*2.4,r=Math.sqrt(i/26)*3.6;x.drawImage(q.im,4+Math.cos(a)*r,4+Math.sin(a)*r,56,56)}x.globalAlpha=1;x.globalCompositeOperation='source-in';x.fillStyle='#24400f';x.fillRect(0,0,64,64);q.sh=c}cb&&cb()}).catch(()=>{})}}
 const HAND={attack:['Attack','#b93a20'],defend:['Defend','#1b3f8f'],reset:['Reset','#1c1c1c']};
 /* what the one in the middle does to it: a new number, or the longest word blotted out. Always the same length, so nothing looks wrong */
 const twist=s=>/\d/.test(s)?s.replace(/\d/,d=>(+d+5)%10):s.replace(s.split(/\s+/).sort((a,b)=>b.length-a.length)[0],w=>'A'.repeat(w.length));
-function Ours(cv,auto=true){const x=cv.getContext('2d'),N=40,P=[],beads=[],S=236;let t=0,k=1,vw=760,vh=520,half=300,ry=-90,my=90,first=true,step_=0;
+function VirTeam(cv,auto=true){const x=cv.getContext('2d'),N=40,P=[],beads=[],S=236;let t=0,k=1,vw=760,vh=520,half=300,ry=-90,my=90,first=true,step_=0;
  let on=0,g=0,u=0,b=0,grab=0,pull=0,loose=0,shake=0,ja=0,jb=0,jm=0,T0=0;const guests=new Map;
  const C={};for(const n in HAND)C[n]={x:0,y:0,q:[],p:0,fx:0,fy:0,press:0};
  const home={attack:()=>[half*.56,vh*.28],defend:()=>[-half*.80,vh*.09],reset:()=>[-half*.66,vh*.27]};

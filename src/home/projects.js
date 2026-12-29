@@ -24,7 +24,7 @@ function LandFilm(box){const cv=$('canvas',box),c=Land(cv),say=$('.lw',box),S1=$
  return{load,frame,at:v=>{if(!own)t=v},still:11.6,nudge:d=>{if(!bar)yaw.to=d*.5}}}
 
 /* ---- every card wakes when you reach it and sleeps when you leave ---- */
-const FILMS={tend:b=>Tend($('canvas',b)),ours:b=>Ours($('canvas',b)),water:b=>WaterFilm($('canvas',b)),drip:b=>Drip(b),land:b=>LandFilm(b)};
+const FILMS={tend:b=>Tend($('canvas',b)),virteam:b=>VirTeam($('canvas',b)),water:b=>WaterFilm($('canvas',b)),drip:b=>Drip(b),land:b=>LandFilm(b)};
 function stage(box,kind=box.dataset.film){const f=FILMS[kind](box),cv=$(':scope>canvas',box);let on=0;
  const fit=()=>{if(!cv||kind==='land')return;const r=box.getBoundingClientRect(),k=dpr(),w=Math.round(box.clientWidth*k),h=Math.round(box.clientHeight*k);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}};
  const step=(t,dt)=>{fit();f.frame(t,dt)};const hold=()=>{fit();f.at(f.still);let n=0;const go=()=>{fit();f.at(f.still);f.frame(performance.now()/1000,0);if(n++<20)setTimeout(go,120)};go()};
