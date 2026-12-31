@@ -12,7 +12,7 @@
 .lw.on small{opacity:1;animation:up .7s var(--out) backwards}.lw.on b{opacity:1;animation:up .8s var(--out) .14s backwards}
 .film[data-film=land]{background:#29345a}.film[data-film=land]::after{content:"";position:absolute;inset:auto 0 0;height:52%;pointer-events:none;background:linear-gradient(rgba(14,19,40,0),rgba(14,19,40,.62));transition:opacity .4s;opacity:0}.film[data-film=land]:has(.lw.on)::after{opacity:1}.film>.lw{z-index:1}
 /* no 3D in this browser: a still of the same city */
-.film.flat{background:url(img/land.webp) center/cover}.flat canvas,.flat .lw{display:none}
+.film.flat{background:url(/img/land.webp) center/cover}.flat canvas,.flat .lw{display:none}
 /* the name follows the pointer, one step behind */
 .tag{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}
 .tag svg{width:28px;height:28px;position:absolute;left:-12px;top:-6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}

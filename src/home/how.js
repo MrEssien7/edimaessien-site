@@ -7,7 +7,7 @@ function cut(M,name){const B=Array(M.n),cuts=[0];M.o.forEach(i=>cuts.push(cuts.a
   if(g!==gen){im&&im.close&&im.close();return}busy--;if(im){B[i]=im;say&&say(i)}pump()};
  const pump=()=>{while(on&&busy<2&&next<all&&got>=cuts[next+1]){busy++;open(next++)}};
  const load=cb=>{say=cb;if(on)return;on=1;pump();if(buf)return;const mine=buf=new Uint8Array(cuts[all]);got=0;
-  fetch(`img/how-${name}.webp`).then(async r=>{if(!r.ok)throw 0;const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;const v=value.subarray(0,mine.length-got);mine.set(v,got);got+=v.length;pump();if(got===mine.length){rd.cancel().catch(()=>{});break}}if(got<mine.length)throw 0}).catch(()=>{buf=null;on=0})};
+  fetch(`/img/how-${name}.webp`).then(async r=>{if(!r.ok)throw 0;const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;const v=value.subarray(0,mine.length-got);mine.set(v,got);got+=v.length;pump();if(got===mine.length){rd.cancel().catch(()=>{});break}}if(got<mine.length)throw 0}).catch(()=>{buf=null;on=0})};
  const drop=()=>{gen++;on=busy=next=0;for(let i=0;i<M.n;i++){const b=B[i];b&&b.close&&b.close();B[i]=undefined}};
  const lo=t=>{let i=0;while(i<M.n-2&&M.t[i+1]<=t)i++;return i},at=(A,t)=>{const i=lo(t),u=clamp((t-M.t[i])/(M.t[i+1]-M.t[i]));return Array.isArray(A[0])?[mix(A[i][0],A[i+1][0],u),mix(A[i][1],A[i+1][1],u)]:mix(A[i],A[i+1],u)};
  const near=i=>{for(let d=0;d<M.n;d++)for(const j of[i-d,i+d])if(B[j])return j;return-1};
@@ -45,7 +45,7 @@ function cut(M,name){const B=Array(M.n),cuts=[0];M.o.forEach(i=>cuts.push(cuts.a
  let dirty=1,was={};
  if(calm.matches){/* nothing pinned, nothing flying: the parts, named, then the five steps */sec.classList.add('still','is-named');
   const lay=()=>{geo={W:cv.offsetWidth,H:cv.offsetHeight,w:cv.offsetWidth,h:cv.offsetHeight,l:cv.offsetLeft,t:cv.offsetTop};mk.classList.toggle('side',!wide);LB=tags.map(m=>$('b',m).offsetWidth);names(.42,0,0,cv.offsetTop+geo.h*.03)};
-  seen(sec,()=>{lay();const im=new Image;im.onload=()=>{x.clearRect(0,0,M.w,M.h);x.drawImage(im,0,0)};im.src=`img/how-${wide?'wide':'tall'}-still.webp`},null,'900px');addEventListener('resize',lay);document.fonts?.ready.then(lay);return}
+  seen(sec,()=>{lay();const im=new Image;im.onload=()=>{x.clearRect(0,0,M.w,M.h);x.drawImage(im,0,0)};im.src=`/img/how-${wide?'wide':'tall'}-still.webp`},null,'900px');addEventListener('resize',lay);document.fonts?.ready.then(lay);return}
  sec.classList.add('scrub');$('#page').classList.add('is-towed');tow.append($('.work .lead'));const long=()=>sec.style.setProperty('--long',Q.END+1.06);long();
  const f=new Spring(0,1.25),car=new Spring(0,.42);let step=-2,soft=0,last='',lit=false,then=0;
  const put=(k,v,go)=>{if(was[k]!==v){was[k]=v;go(v)}};

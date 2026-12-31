@@ -1,5 +1,5 @@
 /* ---- Tend: a week of plants, and one of them wants checking ---- */
-const pic=n=>{const i=new Image;i.decoding='async';i.src=`img/${n}.webp`;return i};
+const pic=n=>{const i=new Image;i.decoding='async';i.src=`/img/${n}.webp`;return i};
 function Tend(cv){const x=cv.getContext('2d');let I=null,t=0,W=0,H=0;
  const Z={pothos:[273.8,371.6,-134.7,-121.6],snake:[148.9,436.9,-76,-.7],ficus:[182.7,417.8,-93.3,-1.1],trad:[262.2,226.2,-128.9,-14.9],cactus:[143.1,290.2,-71.6,-1.1],aloe:[245.3,216.9,-113.8,-.7],anth:[275.1,410.7,-144.4,-.2],dry:[274.3,305.3,-143.7,14.7],wet:[274.3,305.3,-143.7,14.7],finger:[33.2,91.2,-68,97]};
  const load=()=>I||(I=Object.fromEntries(Object.keys(Z).map(k=>[k,pic('t-'+k)])));

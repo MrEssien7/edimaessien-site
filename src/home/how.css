@@ -1,5 +1,3 @@
-.night{background:var(--night);color:#fff;border-radius:clamp(30px,3.4vw,52px)}
-.night em{color:#85898e}
 .how{margin-top:var(--gap)}
 .how-l{color:#85898e;font-size:19px}
 .how-in{width:var(--wide);margin-inline:auto;padding:0 0 clamp(64px,7vw,104px)}

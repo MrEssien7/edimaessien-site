@@ -35,5 +35,4 @@ function turner(cv,{n,name,size,frame,start=0,grip=.09}){const x=cv.getContext('
  /* the hint keeps changing its mind until you start */
  const H=['Reports that never agree','A process that takes too long','Data spread across systems','An idea that needs structure','A decision that needs evidence'];let i=0,busy=0;
  async function next(){if(busy||q.value||calm.matches||document.hidden||i>=H.length-1)return;busy=1;const w=ms=>new Promise(r=>setTimeout(r,ms));let s=q.placeholder;while(s.length>0){s=s.slice(0,-2);q.placeholder=s||'\u200b';await w(16)}i++;await w(160);for(let k=1;k<=H[i].length;k++){q.placeholder=H[i].slice(0,k);await w(26+Math.random()*34)}busy=0}
- let tick=0;seen(f,()=>{clearInterval(tick);tick=setInterval(next,4200)},()=>clearInterval(tick),'0px');
- const g=$('.sign');g.innerHTML=$('#ink').innerHTML.replace(/<path /g,'<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" ');new IntersectionObserver((e,o)=>{if(e.at(-1).isIntersecting){g.classList.add('go');o.disconnect()}},{threshold:.4}).observe(g)})();
+ let tick=0;seen(f,()=>{clearInterval(tick);tick=setInterval(next,4200)},()=>clearInterval(tick),'0px'); signOff()})();

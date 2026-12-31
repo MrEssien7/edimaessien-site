@@ -18,6 +18,8 @@ class Spring{constructor(v=0,resp=.4,damp=1){this.v=this.to=v;this.s=0;this.set(
  step(dt){let n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;while(n--){this.s+=(-this.k*(this.v-this.to)-this.c*this.s)*h;this.v+=this.s*h}return this.v}get still(){return Math.abs(this.v-this.to)<.0006&&Math.abs(this.s)<.0006}}
 /* a film kept as contact sheets: twelve frames to a picture */
 function reel(name,n,w,cols=3,rows=4){const per=cols*rows,S=[],m=Math.ceil(n/per);let asked=0;
- const load=cb=>{if(asked)return;asked=1;let k=0;const next=()=>{if(k>=m)return;const s=k++,im=new Image;im.onload=()=>im.decode().catch(()=>{}).then(()=>{S[s]=im;cb&&cb(s);next()});im.onerror=next;im.src=`img/${name}-${s}.webp`};next();next()};
+ const load=cb=>{if(asked)return;asked=1;let k=0;const next=()=>{if(k>=m)return;const s=k++,im=new Image;im.onload=()=>im.decode().catch(()=>{}).then(()=>{S[s]=im;cb&&cb(s);next()});im.onerror=next;im.src=`/img/${name}-${s}.webp`};next();next()};
  const near=i=>{for(let d=0;d<n;d++)for(const j of[i-d,i+d])if(j>=0&&j<n&&S[Math.floor(j/per)])return j;return-1};
  const put=(x,i,W)=>{const j=near(i);if(j<0)return-1;const k=j%per;x.drawImage(S[Math.floor(j/per)],k%cols*w,Math.floor(k/cols)*w,w,w,0,0,W,W);return j};return{load,near,put}}
+/* the signature at the foot of the page, written as you reach it */
+function signOff(){const g=$('.sign');g.innerHTML=$('#ink').innerHTML.replace(/<path /g,'<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" ');new IntersectionObserver((e,o)=>{if(e.at(-1).isIntersecting){g.classList.add('go');o.disconnect()}},{threshold:.4}).observe(g)}

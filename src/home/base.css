@@ -1,4 +1,4 @@
-@font-face{font-family:"Schibsted";src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{--ink:#111;--dim:#6d7177;--mist:#f5f5f4;--hair:#e9e9e7;--sky:#a7d4e4;--navy:#11354d;--copper:#d9743a;--night:#0d0d0d;
  --out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1);--sheet:cubic-bezier(.32,.72,0,1);
  --gap:clamp(128px,13.5vw,212px);--wide:min(1120px,100vw - 48px);--big:min(1560px,100vw - 32px);--r:40px;--lift:0 18px 40px -14px rgba(0,0,0,.34),0 4px 10px -4px rgba(0,0,0,.18)}
@@ -64,6 +64,10 @@ em{font-style:normal;color:var(--dim)}h1 em,h2 em{display:block}.in em{display:i
 .ready .say h1 span,.ready .now,.ready .who>*{animation:up .8s var(--out) backwards}
 .ready .now{animation-name:fade;animation-delay:.2s}.ready .say h1 span{animation-delay:.24s}.ready .say h1 span:nth-child(2){animation-delay:.33s}.ready .say h1 span:nth-child(3){animation-delay:.4s}.ready .who>*{animation-delay:.46s}
 .sig path{stroke-dasharray:1.02;stroke-dashoffset:0}.ready .sig svg{animation:none}
+
+/* the dark parts */
+.night{background:var(--night);color:#fff;border-radius:clamp(30px,3.4vw,52px)}
+.night em{color:#85898e}
 
 @media(max-width:899px){
  :root{--gap:clamp(104px,26vw,150px);--wide:calc(100vw - 40px);--big:calc(100vw - 24px);--r:28px}

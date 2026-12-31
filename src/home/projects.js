@@ -30,7 +30,7 @@ function stage(box,kind=box.dataset.film){const f=FILMS[kind](box),cv=$(':scope>
  const step=(t,dt)=>{fit();f.frame(t,dt)};const hold=()=>{fit();f.at(f.still);let n=0;const go=()=>{fit();f.at(f.still);f.frame(performance.now()/1000,0);if(n++<20)setTimeout(go,120)};go()};
  seen(box,()=>{f.load();on=1;calm.matches?hold():wake(step)},()=>{on=0;sleep(step)},'0px');
  new ResizeObserver(()=>{fit();if(on&&calm.matches)hold()}).observe(box);f.box=box;f.rest=v=>{if(v)sleep(step);else if(on&&!calm.matches)wake(step)};return f}
-(()=>{const S=$$('.cards .film').map(b=>stage(b)),tag=$('.tag'),name=$('span',tag);
+(()=>{if(!$('.cards'))return;const S=$$('.cards .film').map(b=>stage(b)),tag=$('.tag'),name=$('span',tag);
  /* the name tag: a spring behind the pointer */
  if(fine.matches){const X=new Spring(0,.22),Y=new Spring(0,.22);let on=null;const run=(t,dt)=>{X.step(dt);Y.step(dt);tag.style.transform=`translate(${X.v}px,${Y.v}px)`;if(X.still&&Y.still&&!on)sleep(run)};
   $$('.cards .card').forEach((c,i)=>{c.addEventListener('pointerenter',e=>{if(!on&&!tag.classList.contains('on')){X.v=e.clientX;Y.v=e.clientY}on=c;name.textContent=$('h3',c).textContent;tag.style.setProperty('--c',getComputedStyle(c).getPropertyValue('--tag'));tag.classList.add('on');wake(run)});

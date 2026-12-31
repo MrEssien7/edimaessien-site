@@ -8,7 +8,7 @@ npm install
 npm run dev      # local dev server
 npm run build    # production build to dist/, then prints /resume/ to resume.pdf
 npm run preview  # serve dist/ locally
-npm run og       # retake the shared-link picture (after a build)
+npm run og       # retake the shared-link pictures (after a build)
 npm run icons    # redraw the icons from the signature
 ```
 
@@ -18,7 +18,8 @@ npm run icons    # redraw the icons from the signature
 |---|---|
 | Front page, in parts | `src/home/*.html`, put together by `plugins/home.js` |
 | Its styles and scripts | `src/home/*.css`, `src/home/*.js` (plain scripts sharing one scope, in the order `plugins/home.js` lists) |
-| Project pages and their facts | `MADE` in `src/home/sheet.js` |
+| Projects and their facts | `MADE` in `src/home/made.js`. It fills both the sheet on the front page and the project's own page |
+| Project pages (`/tend/`, `/land/`, `/drip/`, `/virteam/`, `/water-quality/`) | Written by `plugins/home.js`. Titles, descriptions and the story only they tell: `src/home/pages.mjs` |
 | The interactive piece behind each "Lights on" | `src/home/exhibits.js` |
 | Quotes from people | `PEOPLE` in `src/home/life.js`. A line goes up only once that person has approved it |
 | Résumé page and PDF | `content/resume.json` |
