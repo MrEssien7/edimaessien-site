@@ -11,10 +11,6 @@
  const on=v=>{stick.to=v?1:0;flip.to+=v?Math.PI*2:0;if(v&&t>2.2)t=2.6};let first=1;seen(box,()=>{if(calm.matches){t=99;frame(0,0);return}if(first){first=0;t=-.25}wake(frame)},()=>sleep(frame),'-60px');if(fine.matches){box.addEventListener('pointerenter',()=>on(1));box.addEventListener('pointerleave',()=>on(0))}
  else{/* no pointer to hover with: it lifts when you have stopped on it */let w=0;new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;clearTimeout(w);if(v)w=setTimeout(()=>{box.classList.add('up');on(1)},1900);else if(box.classList.contains('up')){box.classList.remove('up');on(0)}},{threshold:.98}).observe(box)}})();
 
-/* ---- the quote: it arrives at the pace she would say it, with a breath before the turn ---- */
-(()=>{const q=$('.quote'),w=$('blockquote',q);if(calm.matches)return;let i=0;for(const s of[$('em',w),$('span',w)]){const n=s.firstChild;if(i)i+=6;const f=document.createDocumentFragment();for(const p of n.data.split(/( )/))if(p.trim()){const b=document.createElement('b');b.textContent=p;b.style.setProperty('--i',i++);f.append(b)}else f.append(p);n.replaceWith(f)}
- new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting)return;o.disconnect();q.classList.add('on')},{threshold:.7}).observe(q)})();
-
 /* ---- numbers: a stack that fans when you reach for it, or when you reach it on a phone ---- */
 (()=>{const n=$('.nums');let ran=0;const count=()=>{if(ran||calm.matches)return;ran=1;$$('b',n).forEach((b,i)=>{const to=+b.dataset.n;let t0=0;const f=t=>{t0||=t;const p=out3((t-t0-i*70)/700);b.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
  const on=()=>{n.classList.add('fan');count()},off=()=>n.classList.remove('fan');

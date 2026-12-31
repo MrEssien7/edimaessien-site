@@ -1,9 +1,9 @@
-/* three cards */
-.trio{padding-top:var(--gap);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* two cards */
+.trio{padding-top:var(--gap);display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .tile{position:relative;height:464px;border-radius:var(--r);background:var(--mist);overflow:hidden;text-align:left;display:block}
 .star canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 .t-top{position:absolute;left:26px;right:26px;top:30px;display:grid;gap:4px;transition:opacity .3s,transform .5s var(--out)}
-.t-top b{font-weight:500;font-size:24px;letter-spacing:-.028em;padding-top:46px}.t-top small,.quote small{font-size:16px;color:#5b5f65}
+.t-top b{font-weight:500;font-size:24px;letter-spacing:-.028em;padding-top:46px}.t-top small{font-size:16px;color:#5b5f65}
 .paper{position:absolute;left:26px;right:26px;top:172px;height:470px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 14px 34px -18px rgba(17,53,77,.45),0 0 0 1px rgba(17,53,77,.05);transition:transform .6s var(--sheet)}
 .p-pic{display:block;height:176px;overflow:hidden;background:var(--sky)}.p-pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out)}
 .p-in{display:grid;gap:10px;padding:18px 18px 0}.p-in strong{font-weight:500;font-size:20px;line-height:1.15;letter-spacing:-.028em;text-wrap:balance}.p-in span{font-size:14px;line-height:1.4;color:var(--dim)}
@@ -12,9 +12,6 @@
 @media(hover:hover){.star:hover .paper{transform:translateY(-64px)}.star:hover .t-top{transform:translateY(-46px)}.star:hover .p-go{opacity:1;transform:none}.star:hover .p-pic img{transform:scale(1.05)}}
 .star.up .paper{transform:translateY(-64px)}.star.up .t-top{transform:translateY(-46px)}.star.up .p-go{opacity:1;transform:none}
 .star:active .paper{transition-duration:.2s}
-.quote{background:var(--ink);color:#fff;padding:32px 28px 28px;display:flex;flex-direction:column;box-shadow:0 34px 64px -26px rgba(0,0,0,.6);z-index:1;overflow:visible}
-.quote svg{width:40px;color:#7d8288}.quote blockquote{font-size:clamp(22px,1.8vw,24.5px);line-height:1.27;letter-spacing:-.028em;margin-top:26px}.quote em,.quote blockquote span{display:block;text-wrap:balance}.quote em{font-style:normal;color:#92979c}.quote b{font-weight:inherit;opacity:.14;transition:opacity .55s;transition-delay:calc(var(--i)*58ms)}.quote.on b{opacity:1}
-.quote figcaption{margin-top:auto;display:flex;gap:14px;align-items:center;line-height:1.35}.quote small{display:block;color:#92979c;font-size:15px}.quote figcaption i{flex:none;width:44px;height:44px;border-radius:14px;background:#2b2e32;display:grid;place-items:center;font-style:normal;font-weight:500;font-size:15px}
 .nums{display:grid;place-items:center;padding:0 22px;cursor:default;overflow:visible}
 .nums ul{width:100%;position:relative;height:56px}
 .nums li{position:absolute;left:0;right:0;top:0;height:56px;padding:0 20px;border-radius:16px;background:#fff;display:flex;align-items:center;gap:7px;font-size:19px;letter-spacing:-.02em;box-shadow:0 6px 16px -10px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.03);transition:transform .6s var(--sheet),opacity .4s}
@@ -53,4 +50,4 @@
 .ag-r s{display:block;height:24px;overflow:hidden;text-decoration:none;border-radius:5px;transition:background-color .3s,color .3s}.ag-r u{display:block;text-decoration:none;line-height:24px;transition:transform .6s var(--sheet)}.ag-r s:nth-of-type(3) u{transition-delay:.05s}.ag-r s:nth-of-type(4) u{transition-delay:.1s}
 .ag-r s.odd{background:#fbe3d5;color:#a8480f}
 .ag-r.sum{margin-top:9px;height:46px;background:var(--navy);color:#cfe4ec;opacity:0;transform:translateY(12px) scale(.97)}.ag-r.sum b{color:#fff}.ag-r.sum::before{background:var(--copper);box-shadow:none}.done .sum{opacity:1;transform:none}
-@media(max-width:899px){.trio{grid-template-columns:1fr;gap:14px}.tile{height:440px}.nums{height:380px}.lead{grid-template-columns:1fr;gap:14px;margin-bottom:34px}.lead>p{padding:0;font-size:17px}.trays{grid-template-columns:1fr}.tr-in>[data-demo]{height:250px}.quote{height:auto;min-height:380px}.quote blockquote{font-size:clamp(20px,6.1vw,24.5px)}.quote figcaption{padding-top:34px}}
+@media(max-width:899px){.trio{grid-template-columns:1fr;gap:34px}.tile{height:440px}.nums{height:380px}.lead{grid-template-columns:1fr;gap:14px;margin-bottom:34px}.lead>p{padding:0;font-size:17px}.trays{grid-template-columns:1fr}.tr-in>[data-demo]{height:250px}}
